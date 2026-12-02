@@ -1,0 +1,57 @@
+[0m10:28:30.886206 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A096FA7620>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A0993EBED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A0993EB890>]}
+
+
+============================== 10:28:30.891280 | 32f74c2d-a415-4ed1-99fd-16306363f188 ==============================
+[0m10:28:30.891280 [info ] [MainThread]: Running with dbt=1.11.7
+[0m10:28:30.891841 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\Nicky\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt init --skip-profile-setup airbnb', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m10:28:31.000041 [debug] [MainThread]: Starter project path: C:\Users\Nicky\OneDrive - RAVATE DISTRIBUTION SAS\Dbt\course\.venv\Lib\site-packages\dbt\include\starter_project
+[0m10:28:31.035292 [info ] [MainThread]: 
+Your new dbt project "airbnb" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m10:28:31.036889 [debug] [MainThread]: Command `dbt init` succeeded at 10:28:31.036742 after 0.35 seconds
+[0m10:28:31.037233 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A099588050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A099565910>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A0982B2F10>]}
+[0m10:28:31.037579 [debug] [MainThread]: Flushing usage events
+[0m10:28:32.655288 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:14:49.908136 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023188FA7620>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002318B3D7ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002318B3D7890>]}
+
+
+============================== 16:14:49.915075 | 19e9536b-68f4-4724-afd4-94d4fe730196 ==============================
+[0m16:14:49.915075 [info ] [MainThread]: Running with dbt=1.11.7
+[0m16:14:49.916074 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\Nicky\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt test', 'use_colors': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m16:14:49.916762 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\Nicky\OneDrive - RAVATE DISTRIBUTION SAS\Dbt\course\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m16:14:49.917632 [debug] [MainThread]: Command `dbt test` failed at 16:14:49.917536 after 0.14 seconds
+[0m16:14:49.917900 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002318B3DA9E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002318B425130>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002318A2A3020>]}
+[0m16:14:49.918169 [debug] [MainThread]: Flushing usage events
+[0m16:14:51.446819 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:15:24.302529 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000279FC9E7620>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000279FEE23ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000279FEE23890>]}
+
+
+============================== 16:15:24.307967 | 86fda39b-49b6-4880-b8bb-dc20c45e97ef ==============================
+[0m16:15:24.307967 [info ] [MainThread]: Running with dbt=1.11.7
+[0m16:15:24.308932 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\Nicky\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt test', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m16:15:24.309799 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\Nicky\OneDrive - RAVATE DISTRIBUTION SAS\Dbt\course\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m16:15:24.310856 [debug] [MainThread]: Command `dbt test` failed at 16:15:24.310759 after 0.15 seconds
+[0m16:15:24.311251 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000279FEE269E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000279FEE75130>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000279FDCF3020>]}
+[0m16:15:24.311645 [debug] [MainThread]: Flushing usage events
+[0m16:15:25.752954 [debug] [MainThread]: An error was encountered while trying to flush usage events
