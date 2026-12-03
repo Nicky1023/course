@@ -104,3 +104,93 @@ $ dbt test -x #Stoper le test des que c'est fail
 tu peux avoir le code pour les test qui ont fails : target\compiled\airbnb\models\schema.yml\accepted_values_dim_listings_c_b583dd6f274954d61c3e3c144c3b388a.sql
 
 $ dbt test -s [Select le test que tu veux tester]
+
+Units Tests
+
+Data Contract:
+    Hard code the schema
+
+Custom Generic Tests
+    {% test minimum_row_count(model, min_row_count) %}
+    {{ config(severity = 'warn') }} -- Config par defaut
+        <SQL Logic>
+    {% endtest %}.
+
+
+Constraints: Run time in Insert Time
+    Enforced contract must be defined to make it work
+    Works only on table and Incremental materializations
+    Can test : pk, fk, check, not_null, unique
+
+
+Jinja
+    Use variables, conditionnals, Loops, Functions, Macros
+    Comments    {# This is a comment #}
+    Statements  {% set my_name = "Zoltan" %} variable assignement
+    Expressions {{ my_name}} Output Zoltan
+
+$ dbt compile --inline "{# This is a comment #}{% set my_name = 'Zoltan' %}{{ my_name }}" 
+
+{{ this }} References the model eing built
+{{ target.name }}
+{{ target.database }}
+{{ target.schema }}
+
+Macros in dbt:
+    Created in the macro folder
+    Many Built in Macros in Dbt
+    You can use macros in various places: model, tests, other macros
+
+{% macro select_positive_values(model, column_name) %}
+    SELECT * 
+    FROM {{ model }}
+    WHERE {{ column_name }}
+{% endmacro %}
+
+$ dbt compile --inline "{{ select_positive_values('dim_listings_cleansed', 'price') }}" Output the sql expression
+$ dbt show --inline "{{ select_positive_values('dim_listings_cleansed', 'price') }}" output the result of the sql expression
+
+Jinja IF/ELSE
+
+SELECT FROM {{ ref('src_reviews') }} 
+WHERE review_text IS NOT NULL
+{% is is_incremental() %}
+    AND review_date > (SELECT MAX(review_date) FROM {{ this }} )
+    {{ log('Loading incrementally - new reviews only',info=True) }}
+{% else %}
+    {{ log('Loading all reviews - first run or full refresh',info=True) }}
+{% endif %}
+
+JINJA LOOPS:
+{% set columns = ['listing_id','listing_name','price'] %}
+SELECT
+{% for col in columns %}
+    {{ col }} {% if not loop.last %}, {% endif %}
+{% endfor %}
+FROM {{ ref('dim_listinfs_cleansed') }}
+
+Installing Third Party : https://hub.getdbt.com/
+create a package.yml on the root folder then run:
+$ dbt deps 
+$  dbt run --select fct_reviews --full-refresh (Full refrehed du table sans incrementale)
+
+
+Documentation:
+    in YAML files (like schema.yml)
+    in standalone markdown files
+$  dbt docs generate
+$  dbt docs serve Lancer le serveur
+
+Create a Md Description
+    Create a Md file,
+    {% docs dim_listing_cleansed__minimum_nights %}
+    {% enddocs %}
+
+    Take the expression on schema.yml
+
+Modifier l'overview de la doc : 
+{% docs __overview__ %} -- Speciale
+{% enddocs %}
+
+The Linage Graph (Data Flow DAG)
+    
